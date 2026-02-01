@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      width: 300px;
+      text-align: center;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 25px;
+      color: #555;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background: #28a745;
+      color: white;
+      font-size: 18px;
+    }
+
+    #no {
+      background: #dc3545;
+      color: white;
+      position: absolute;
+      left: 0;
+      top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Be My Valentine 💘</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yes" onclick="yesClick()">Yes</button>
+      <button id="no" onclick="noClick()">No</button>
+    </div>
+  </div>
+
+  <script>
+    let size = 18;
+
+    function noClick() {
+      const noBtn = document.getElementById("no");
+      const yesBtn = document.getElementById("yes");
+
+      // Move "No" button randomly
+      const x = Math.random() * 150;
+      const y = Math.random() * 80;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      // Increase Yes button size
+      size += 6;
+      yesBtn.style.fontSize = size + "px";
+    }
+
+    function yesClick() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          background:linear-gradient(135deg,#ff758c,#ff7eb3);
+          color:white;
+          font-size:40px;
+          text-align:center;
+        ">
+          💖 Yayyy! I knew it 😍💖
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
